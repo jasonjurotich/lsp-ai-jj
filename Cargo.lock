@@ -3195,7 +3195,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "fc2f4eb4bc735547cfed7c0a4922cbd04a4655978c09b54f1f7b228750664c34"
 dependencies = [
  "cfg-if",
- "windows-targets 0.52.6",
+ "windows-targets 0.48.5",
 ]
 
 [[package]]
@@ -4013,8 +4013,8 @@ checksum = "b15813163c1d831bf4a13c3610c05c0d03b39feb07f7e09fa234dac9b15aaf39"
 
 [[package]]
 name = "oxitls-rustcrypto-provider"
-version = "0.3.3"
-source = "git+https://github.com/jasonjurotich/fork-oxitls?branch=jjir#4ddac82b2bab7b4a8d8deb5d19b7923fd7402cfb"
+version = "0.3.4"
+source = "git+https://github.com/jasonjurotich/fork-oxitls?branch=jjir#af246a24c34324b154d61faa12dcae07ec9a5b7e"
 dependencies = [
  "aead",
  "aes-gcm",
