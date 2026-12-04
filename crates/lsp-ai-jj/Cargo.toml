@@ -34,7 +34,10 @@ tracing-error = "0.2.1"
 tracing-appender = "0.2.3"
 
 xxhash-rust = { version = "0.8.5", features = ["xxh3"] }
-reqwest = { version = "0.12.15", features = ["blocking", "json"] }
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls-no-provider", "http2", "charset"] }
+# Post-quantum TLS (X25519MLKEM768 first), pure Rust (owner rule 2026-12-04)
+rustls = { version = "0.23", default-features = false, features = ["std", "tls12"] }
+oxitls-rustcrypto-provider = { git = "https://github.com/jasonjurotich/fork-oxitls", branch = "jjir", version = "0.3.3" }
 ignore = "0.4.22"
 pgml = "1.0.4"
 tokio = { version = "1.36.0", features = ["rt-multi-thread", "time"] }
