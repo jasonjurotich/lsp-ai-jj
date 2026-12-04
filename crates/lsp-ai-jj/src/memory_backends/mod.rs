@@ -11,6 +11,9 @@ use tracing::info;
 mod surrealdb_store;
 
 pub(crate) mod file_store;
+// Off by default: pgml pulls old sqlx (rustls 0.21) and native-tls, neither
+// post-quantum (owner rule 2026-12-04). Opt in with --features postgresml.
+#[cfg(feature = "postgresml")]
 mod postgresml;
 mod vector_store;
 
@@ -151,6 +154,7 @@ impl TryFrom<Config> for Box<dyn MemoryBackend + Send + Sync> {
           configuration,
         )?))
       }
+      #[cfg(feature = "postgresml")]
       ValidMemoryBackend::PostgresML(postgresml_config) => {
         info!("Initializing PostgresML memory backend.");
         Ok(Box::new(postgresml::PostgresML::new(
@@ -158,6 +162,10 @@ impl TryFrom<Config> for Box<dyn MemoryBackend + Send + Sync> {
           configuration,
         )?))
       }
+      #[cfg(not(feature = "postgresml"))]
+      ValidMemoryBackend::PostgresML(_) => anyhow::bail!(
+        "PostgresML backend is not built in (its TLS is not post-quantum); rebuild with --features postgresml"
+      ),
       ValidMemoryBackend::SurrealDbStore(surreal_config) => {
         info!("Initializing SurrealDbStore memory backend.");
         let store = crate::utils::TOKIO_RUNTIME.block_on(
