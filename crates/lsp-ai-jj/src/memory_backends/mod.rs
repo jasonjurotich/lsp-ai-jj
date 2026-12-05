@@ -11,10 +11,6 @@ use tracing::info;
 mod surrealdb_store;
 
 pub(crate) mod file_store;
-// Off by default: pgml pulls old sqlx (rustls 0.21) and native-tls, neither
-// post-quantum (owner rule 2026-12-04). Opt in with --features postgresml.
-#[cfg(feature = "postgresml")]
-mod postgresml;
 mod vector_store;
 
 #[derive(Clone, Debug)]
@@ -154,17 +150,10 @@ impl TryFrom<Config> for Box<dyn MemoryBackend + Send + Sync> {
           configuration,
         )?))
       }
-      #[cfg(feature = "postgresml")]
-      ValidMemoryBackend::PostgresML(postgresml_config) => {
-        info!("Initializing PostgresML memory backend.");
-        Ok(Box::new(postgresml::PostgresML::new(
-          postgresml_config,
-          configuration,
-        )?))
-      }
-      #[cfg(not(feature = "postgresml"))]
+      // Removed 2026-12-04: pgml needs OpenSSL, C SQLite and old sqlx/rustls
+      // 0.21 (owner rule: pure Rust, post-quantum TLS only).
       ValidMemoryBackend::PostgresML(_) => anyhow::bail!(
-        "PostgresML backend is not built in (its TLS is not post-quantum); rebuild with --features postgresml"
+        "the PostgresML backend was removed: it needs C (OpenSSL, SQLite)"
       ),
       ValidMemoryBackend::SurrealDbStore(surreal_config) => {
         info!("Initializing SurrealDbStore memory backend.");

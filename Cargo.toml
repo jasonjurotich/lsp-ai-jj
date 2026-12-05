@@ -1,9 +1,9 @@
 [workspace]
 members = ["crates/*", "xtask/"]
-resolver = "2"
+resolver = "3"
 
 [workspace.package]
-edition = "2021"
+edition = "2024"
 license = "MIT"
 description = "LSP-AI is an open-source language server that serves as a backend for AI-powered functionality, designed to assist and empower software engineers, not replace them."
 repository = "https://github.com/SilasMarvin/lsp-ai"
@@ -18,3 +18,28 @@ miniz_oxide.opt-level = 3
 incremental = true
 # Set this to 1 or 2 to get more useful backtraces in debugger.
 debug = 0
+
+# ═══════════════════════════════════════════════════════════════════════════
+# PATCHES — PURE RUST, copied from rudoc (owner rules). SurrealDB's C parts
+# are swapped for Rust through two EXTERNAL forks shared with rudoc and
+# domuviv2 (private, branch jjir, cloned in ~/Documents/RUSTDEV/forks/):
+#
+# fork-surrealdb: jsonwebtoken on rust_crypto (no aws-lc-sys), object_store
+#   with a RustCrypto signing provider (no aws-lc-rs), no `ring`. Every
+#   surrealdb-* crate is named so none can come from crates.io.
+# fork-surrealkv: zstd (C zstd-sys) -> ruzstd (same zstd frames).
+# blake3's C/assembly: switched off by the `blake3 … "pure"` line in
+#   crates/lsp-ai-jj/Cargo.toml.
+#
+# Check (each must print nothing):
+#   cargo tree -e normal -i aws-lc-sys
+#   cargo tree -e normal -i zstd-sys
+#   cargo tree -e normal -i ring
+# ═══════════════════════════════════════════════════════════════════════════
+[patch.crates-io]
+surrealdb = { git = "https://github.com/jasonjurotich/fork-surrealdb", branch = "jjir" }
+surrealdb-core = { git = "https://github.com/jasonjurotich/fork-surrealdb", branch = "jjir" }
+surrealdb-datastore = { git = "https://github.com/jasonjurotich/fork-surrealdb", branch = "jjir" }
+surrealdb-expr = { git = "https://github.com/jasonjurotich/fork-surrealdb", branch = "jjir" }
+surrealkv = { git = "https://github.com/jasonjurotich/fork-surrealkv", branch = "jjir" }
+surrealkv-compat-rocksdb = { git = "https://github.com/jasonjurotich/fork-surrealkv", branch = "jjir" }

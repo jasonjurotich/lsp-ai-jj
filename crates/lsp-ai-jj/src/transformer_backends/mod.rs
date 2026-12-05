@@ -12,8 +12,6 @@ use crate::{
 
 mod anthropic;
 pub mod gemini;
-#[cfg(feature = "llama_cpp")]
-mod llama_cpp;
 mod mistral_fim;
 mod ollama;
 mod open_ai;
@@ -63,8 +61,6 @@ impl TryFrom<ValidModel> for Box<dyn TransformerBackend + Send + Sync> {
 
     fn try_from(valid_model: ValidModel) -> Result<Self, Self::Error> {
         match valid_model {
-            #[cfg(feature = "llama_cpp")]
-            ValidModel::LLaMACPP(model_gguf) => Ok(Box::new(llama_cpp::LLaMACPP::new(model_gguf)?)),
             ValidModel::OpenAI(open_ai_config) => {
                 Ok(Box::new(open_ai::OpenAI::new(open_ai_config)))
             }

@@ -2,14 +2,14 @@ use std::path::PathBuf;
 
 use anyhow::{anyhow, Context};
 use lsp_server::ResponseError;
-use once_cell::sync::Lazy;
+use std::sync::LazyLock;
 use serde_json::Value;
 use tokio::runtime;
 use tree_sitter::Tree;
 
 use crate::{config::ChatMessage, memory_backends::ContextAndCodePrompt, splitters::Chunk};
 
-pub(crate) static TOKIO_RUNTIME: Lazy<runtime::Runtime> = Lazy::new(|| {
+pub(crate) static TOKIO_RUNTIME: LazyLock<runtime::Runtime> = LazyLock::new(|| {
     runtime::Builder::new_multi_thread()
         .worker_threads(4)
         .enable_all()

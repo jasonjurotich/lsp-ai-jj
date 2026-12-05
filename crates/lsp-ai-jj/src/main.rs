@@ -35,8 +35,6 @@ mod embedding_models;
 mod memory_backends;
 mod memory_worker;
 pub mod splitters;
-#[cfg(feature = "llama_cpp")]
-mod template;
 mod transformer_backends;
 mod transformer_worker;
 mod utils;

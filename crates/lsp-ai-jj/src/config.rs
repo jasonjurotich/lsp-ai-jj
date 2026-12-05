@@ -136,9 +136,6 @@ pub(crate) enum ValidMemoryBackend {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "type")]
 pub(crate) enum ValidModel {
-  #[cfg(feature = "llama_cpp")]
-  #[serde(rename = "llama_cpp")]
-  LLaMACPP(LLaMACPP),
   #[serde(rename = "open_ai")]
   OpenAI(OpenAI),
   #[serde(rename = "anthropic")]
@@ -275,35 +272,6 @@ pub(crate) struct MistralFIM {
   pub(crate) fim_endpoint: Option<String>,
   // The model name
   pub(crate) model: String,
-  // The maximum requests per second
-  #[serde(default = "max_requests_per_second_default")]
-  pub(crate) max_requests_per_second: f32,
-}
-
-#[cfg(feature = "llama_cpp")]
-const fn n_gpu_layers_default() -> u32 {
-  1000
-}
-
-#[cfg(feature = "llama_cpp")]
-const fn n_ctx_default() -> u32 {
-  1000
-}
-
-#[cfg(feature = "llama_cpp")]
-#[derive(Clone, Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub(crate) struct LLaMACPP {
-  // Which model to use
-  pub(crate) repository: Option<String>,
-  pub(crate) name: Option<String>,
-  pub(crate) file_path: Option<String>,
-  // The layers to put on the GPU
-  #[serde(default = "n_gpu_layers_default")]
-  pub(crate) n_gpu_layers: u32,
-  // The context size
-  #[serde(default = "n_ctx_default")]
-  pub(crate) n_ctx: u32,
   // The maximum requests per second
   #[serde(default = "max_requests_per_second_default")]
   pub(crate) max_requests_per_second: f32,
@@ -508,8 +476,6 @@ impl Config {
           &self.config.completion.as_ref().unwrap().model
         )
       })? {
-      #[cfg(feature = "llama_cpp")]
-      ValidModel::LLaMACPP(llama_cpp) => Ok(llama_cpp.max_requests_per_second),
       ValidModel::OpenAI(open_ai) => Ok(open_ai.max_requests_per_second),
       ValidModel::Gemini(gemini) => Ok(gemini.max_requests_per_second),
       ValidModel::Anthropic(anthropic) => Ok(anthropic.max_requests_per_second),
@@ -555,40 +521,6 @@ impl Config {
 mod test {
   use super::*;
   use serde_json::json;
-
-  #[test]
-  #[cfg(feature = "llama_cpp")]
-  fn llama_cpp_config() {
-    let args = json!({
-        "initializationOptions": {
-            "memory": {
-                "file_store": {}
-            },
-            "models": {
-                "model1": {
-                    "type": "llama_cpp",
-                    "repository": "TheBloke/deepseek-coder-6.7B-instruct-GGUF",
-                    "name": "deepseek-coder-6.7b-instruct.Q5_K_S.gguf",
-                    "n_ctx": 2048,
-                    "n_gpu_layers": 35
-                }
-            },
-            "completion": {
-                "model": "model1",
-                "parameters": {
-                    "fim": {
-                        "start": "<fim_prefix>",
-                        "middle": "<fim_suffix>",
-                        "end": "<fim_middle>"
-                    },
-                    "max_context": 1024,
-                    "max_new_tokens": 32,
-                }
-            }
-        }
-    });
-    Config::new(args).unwrap();
-  }
 
   #[test]
   fn ollama_config() {

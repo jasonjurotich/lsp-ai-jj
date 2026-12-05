@@ -5,7 +5,7 @@ use lsp_types::{
   CompletionList, CompletionParams, CompletionResponse, Position, Range,
   TextDocumentIdentifier, TextDocumentPositionParams, TextEdit, WorkspaceEdit,
 };
-use once_cell::sync::Lazy;
+use std::sync::LazyLock;
 use parking_lot::Mutex;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
@@ -28,8 +28,8 @@ use crate::memory_worker::{self, FileRequest, FilterRequest, PromptRequest};
 use crate::transformer_backends::TransformerBackend;
 use crate::utils::{ToResponseError, TOKIO_RUNTIME};
 
-static RE: Lazy<Mutex<HashMap<String, Regex>>> =
-  Lazy::new(|| Mutex::new(HashMap::new()));
+static RE: LazyLock<Mutex<HashMap<String, Regex>>> =
+  LazyLock::new(|| Mutex::new(HashMap::new()));
 
 #[derive(Clone, Debug)]
 pub(crate) struct CompletionRequest {
@@ -1459,8 +1459,8 @@ async fn do_generate(
 }
 
 fn parse_history_text_to_chat_messages(history_text: &str) -> Vec<ChatMessage> {
-  static RE: Lazy<Regex> =
-    Lazy::new(|| Regex::new(r"(<\|user\|>|<\|assistant\|>)").unwrap());
+  static RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"(<\|user\|>|<\|assistant\|>)").unwrap());
 
   let mut messages = Vec::new();
   let mut last_pos = 0;

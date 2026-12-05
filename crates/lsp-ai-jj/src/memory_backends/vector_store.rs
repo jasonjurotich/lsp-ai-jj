@@ -1,5 +1,5 @@
 use anyhow::Context;
-use fxhash::FxBuildHasher;
+use rustc_hash::FxBuildHasher;
 use lsp_types::{
   DidChangeTextDocumentParams, DidOpenTextDocumentParams, Range,
   RenameFilesParams, TextDocumentIdentifier, TextDocumentPositionParams,
