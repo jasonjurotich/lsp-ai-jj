@@ -6,12 +6,9 @@ use std::{
 };
 
 use flate2::{Compression, write::GzEncoder};
-use time::OffsetDateTime;
+use time::{OffsetDateTime, PrimitiveDateTime};
 use xshell::{Shell, cmd};
-use zip::{
-  CompressionMethod, DateTime, ZipWriter,
-  write::{FileOptionExtension, FileOptions},
-};
+use zip::{DateTime, ZipWriter, write::SimpleFileOptions};
 
 use crate::{flags, project_root};
 
@@ -78,6 +75,12 @@ fn gzip(src_path: &Path, dest_path: &Path) -> anyhow::Result<()> {
   Ok(())
 }
 
+/// The file's modification time as a zip timestamp (UTC).
+fn zip_mtime(path: &Path) -> anyhow::Result<DateTime> {
+  let t = OffsetDateTime::from(std::fs::metadata(path)?.modified()?);
+  Ok(DateTime::try_from(PrimitiveDateTime::new(t.date(), t.time()))?)
+}
+
 fn zip(
   src_path: &Path,
   symbols_path: Option<&PathBuf>,
@@ -86,14 +89,11 @@ fn zip(
   let file = File::create(dest_path)?;
   let mut writer = ZipWriter::new(BufWriter::new(file));
 
-  writer.start_file::<&str, ()>(
+  writer.start_file(
     src_path.file_name().unwrap().to_str().unwrap(),
-    FileOptions::default()
+    SimpleFileOptions::default()
       .last_modified_time(
-        DateTime::try_from(OffsetDateTime::from(
-          std::fs::metadata(src_path)?.modified()?,
-        ))
-        .unwrap(),
+        zip_mtime(src_path)?,
       )
       .unix_permissions(0o755)
       .compression_method(zip::CompressionMethod::Deflated)
@@ -104,14 +104,11 @@ fn zip(
   io::copy(&mut input, &mut writer)?;
 
   if let Some(symbols_path) = symbols_path {
-    writer.start_file::<&str, ()>(
+    writer.start_file(
       symbols_path.file_name().unwrap().to_str().unwrap(),
-      FileOptions::default()
+      SimpleFileOptions::default()
         .last_modified_time(
-          DateTime::try_from(OffsetDateTime::from(
-            std::fs::metadata(src_path)?.modified()?,
-          ))
-          .unwrap(),
+          zip_mtime(src_path)?,
         )
         .compression_method(zip::CompressionMethod::Deflated)
         .compression_level(Some(9)),
