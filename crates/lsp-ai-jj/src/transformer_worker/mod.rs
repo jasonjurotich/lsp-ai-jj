@@ -317,10 +317,15 @@ async fn generate_response(
       let transformer_backend = transformer_backends
         .get(&completion_config.model)
         .with_context(|| {
-          format!("can't find model: {}", &completion_config.model)
+          format!("can't find model: {}", completion_config.model)
         })?;
-      do_completion(transformer_backend, memory_backend_tx, &request, &config)
-        .await
+      do_completion(
+        transformer_backend.as_ref(),
+        memory_backend_tx,
+        &request,
+        &config,
+      )
+      .await
     }
     WorkerRequest::Generation(request) => {
       info!(
@@ -330,17 +335,22 @@ async fn generate_response(
       let transformer_backend = transformer_backends
         .get(&request.params.model)
         .with_context(|| {
-          format!("can't find model: {}", &request.params.model)
+          format!("can't find model: {}", request.params.model)
         })?;
       info!(
         "generate_response: Found backend for model '{}'. Calling helper do_generate.",
         request.params.model
       );
-      do_generate(transformer_backend, memory_backend_tx, &request, &config)
-        .await
-        .with_context(|| {
-          format!("helper do_generate failed for id {:?}", request.id)
-        }) // Add context here
+      do_generate(
+        transformer_backend.as_ref(),
+        memory_backend_tx,
+        &request,
+        &config,
+      )
+      .await
+      .with_context(|| {
+        format!("helper do_generate failed for id {:?}", request.id)
+      }) // Add context here
     }
     WorkerRequest::GenerationStream(_) => {
       anyhow::bail!("Streaming is not yet supported")

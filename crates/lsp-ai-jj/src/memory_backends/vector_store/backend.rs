@@ -83,7 +83,7 @@ impl MemoryBackend for VectorStore {
     prompt_type: PromptType,
     params: &Value,
   ) -> anyhow::Result<Prompt> {
-    let params: MemoryRunParams = params.try_into()?;
+    let params: MemoryRunParams = params.into();
     let chunk_size = self.splitter.chunk_size();
     let total_allowed_characters =
       tokens_to_estimated_characters(params.max_context);
@@ -142,7 +142,7 @@ impl MemoryBackend for VectorStore {
           selected_text: None,
         })
       }
-      Prompt::FIM(fim) => Prompt::FIM(FIMPrompt {
+      Prompt::Fim(fim) => Prompt::Fim(FIMPrompt {
         prompt: format!("{context}\n\n{}", fim.prompt),
         suffix: fim.suffix,
       }),

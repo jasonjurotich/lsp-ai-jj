@@ -268,6 +268,10 @@ pub(super) async fn do_chat_code_action_resolve(
     formatted_insert_text,
   );
 
+  #[expect(
+    clippy::mutable_key_type,
+    reason = "lsp_types::WorkspaceEdit keys its changes by Uri"
+  )]
   let changes = HashMap::from([(data.text_document.uri, vec![edit])]);
   info!("Created TextEdit.");
 

@@ -229,7 +229,7 @@ async fn can_build_prompt() -> anyhow::Result<()> {
           character: 10,
         },
       },
-      PromptType::FIM,
+      PromptType::Fim,
       &json!({}),
     )
     .await?;

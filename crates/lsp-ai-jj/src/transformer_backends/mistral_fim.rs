@@ -146,7 +146,7 @@ impl TransformerBackend for MistralFIM {
   }
 
   fn get_prompt_type(&self, _params: &Value) -> anyhow::Result<PromptType> {
-    Ok(PromptType::FIM)
+    Ok(PromptType::Fim)
   }
 }
 

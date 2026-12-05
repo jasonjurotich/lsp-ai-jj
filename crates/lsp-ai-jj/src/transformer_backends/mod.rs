@@ -50,7 +50,7 @@ pub(crate) trait TransformerBackend {
       .context("params must be a JSON object")?
       .contains_key("fim")
     {
-      Ok(PromptType::FIM)
+      Ok(PromptType::Fim)
     } else {
       Ok(PromptType::ContextAndCode)
     }

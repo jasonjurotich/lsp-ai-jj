@@ -78,7 +78,7 @@ impl StoredChunkUpsert {
 }
 
 fn quantize(embedding: &[f32]) -> Vec<u8> {
-  assert!(embedding.len() % 8 == 0);
+  assert!(embedding.len().is_multiple_of(8));
   let bytes: Vec<u8> =
     embedding.iter().map(|x| x.clamp(0., 1.) as u8).collect();
   let mut quantised = Vec::with_capacity(embedding.len() / 8);

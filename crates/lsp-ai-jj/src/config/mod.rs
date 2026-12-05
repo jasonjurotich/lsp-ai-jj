@@ -122,6 +122,10 @@ pub(crate) struct VectorStore {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[expect(
+  clippy::enum_variant_names,
+  reason = "variants mirror the backend types and their config keys"
+)]
 pub(crate) enum ValidMemoryBackend {
   #[serde(rename = "file_store")]
   FileStore(FileStore),
@@ -459,7 +463,7 @@ impl Config {
       .with_context(|| {
         format!(
           "`{}` model not found in `models` config",
-          &self.config.completion.as_ref().unwrap().model
+          self.config.completion.as_ref().unwrap().model
         )
       })? {
       ValidModel::OpenAI(open_ai) => Ok(open_ai.max_requests_per_second),

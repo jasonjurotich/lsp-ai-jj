@@ -37,7 +37,7 @@ impl VectorStore {
         let new_uris: Vec<String> = debounce_rx.try_iter().collect();
         if !new_uris.is_empty() {
           for uri in new_uris {
-            if !file_uris.iter().any(|p| *p == uri) {
+            if !file_uris.contains(&uri) {
               file_uris.push(uri);
             }
           }

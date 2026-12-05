@@ -1,4 +1,3 @@
-
 use super::*;
 use crate::memory_backends::{
   ContextAndCodePrompt, FIMPrompt, MemoryBackend, file_store::FileStore,
@@ -38,7 +37,7 @@ async fn test_do_completion() -> anyhow::Result<()> {
   }))?);
 
   let result = do_completion(
-    &transformer_backend,
+    transformer_backend.as_ref(),
     memory_tx,
     &completion_request,
     &config,
@@ -110,7 +109,7 @@ async fn test_do_generate() -> anyhow::Result<()> {
   );
 
   let result = do_generate(
-    &transformer_backend,
+    transformer_backend.as_ref(),
     memory_tx,
     &generation_request,
     &app_config,
@@ -129,7 +128,7 @@ async fn test_do_generate() -> anyhow::Result<()> {
 fn test_post_process_fim() {
   let config = config::PostProcess::default();
 
-  let prompt = Prompt::FIM(FIMPrompt {
+  let prompt = Prompt::Fim(FIMPrompt {
     prompt: "test 1234 ".to_string(),
     suffix: "ttabc".to_string(),
   });
@@ -137,7 +136,7 @@ fn test_post_process_fim() {
   let new_response = post_process_response(response.clone(), &prompt, &config);
   assert_eq!(new_response, "zz ");
 
-  let prompt = Prompt::FIM(FIMPrompt {
+  let prompt = Prompt::Fim(FIMPrompt {
     prompt: "test".to_string(),
     suffix: "test".to_string(),
   });

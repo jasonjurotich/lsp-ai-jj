@@ -270,7 +270,7 @@ impl FileStore {
           })
         }
       }
-      PromptType::FIM => {
+      PromptType::Fim => {
         let max_length = tokens_to_estimated_characters(params.max_context);
         let start = cursor_index.saturating_sub(max_length / 2);
         let end = rope
@@ -282,7 +282,7 @@ impl FileStore {
         let suffix = rope
           .get_slice(cursor_index..end)
           .context("Error getting rope slice")?;
-        Prompt::FIM(FIMPrompt {
+        Prompt::Fim(FIMPrompt {
           prompt: prefix.to_string(),
           suffix: suffix.to_string(),
         })

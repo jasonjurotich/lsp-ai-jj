@@ -254,11 +254,11 @@ impl OpenAI {
         }
         None => {
           self
-            .get_completion(&format_prompt(&code_and_context), params)
+            .get_completion(&format_prompt(code_and_context), params)
             .await
         }
       },
-      Prompt::FIM(fim) => match &params.fim {
+      Prompt::Fim(fim) => match &params.fim {
         Some(fim_params) => {
           self
             .get_completion(

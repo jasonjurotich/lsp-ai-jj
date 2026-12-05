@@ -134,13 +134,12 @@ impl TreeSitterCodeSplitter {
               &current_chunk[0..self.chunk_size.min(current_chunk.len())];
             let new_range = ByteRange::new(
               current_range.start_byte,
-              current_range.start_byte + new_chunk.as_bytes().len(),
+              current_range.start_byte + new_chunk.len(),
             );
             chunks.push(Chunk::new(new_chunk, new_range));
             let new_current_chunk =
               &current_chunk[self.chunk_size - self.chunk_overlap..];
-            let byte_diff = current_chunk.as_bytes().len()
-              - new_current_chunk.as_bytes().len();
+            let byte_diff = current_chunk.len() - new_current_chunk.len();
             current_range = ByteRange::new(
               current_range.start_byte + byte_diff,
               current_range.end_byte,

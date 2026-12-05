@@ -78,7 +78,10 @@ fn gzip(src_path: &Path, dest_path: &Path) -> anyhow::Result<()> {
 /// The file's modification time as a zip timestamp (UTC).
 fn zip_mtime(path: &Path) -> anyhow::Result<DateTime> {
   let t = OffsetDateTime::from(std::fs::metadata(path)?.modified()?);
-  Ok(DateTime::try_from(PrimitiveDateTime::new(t.date(), t.time()))?)
+  Ok(DateTime::try_from(PrimitiveDateTime::new(
+    t.date(),
+    t.time(),
+  ))?)
 }
 
 fn zip(
@@ -92,9 +95,7 @@ fn zip(
   writer.start_file(
     src_path.file_name().unwrap().to_str().unwrap(),
     SimpleFileOptions::default()
-      .last_modified_time(
-        zip_mtime(src_path)?,
-      )
+      .last_modified_time(zip_mtime(src_path)?)
       .unix_permissions(0o755)
       .compression_method(zip::CompressionMethod::Deflated)
       .compression_level(Some(9)),
@@ -107,9 +108,7 @@ fn zip(
     writer.start_file(
       symbols_path.file_name().unwrap().to_str().unwrap(),
       SimpleFileOptions::default()
-        .last_modified_time(
-          zip_mtime(src_path)?,
-        )
+        .last_modified_time(zip_mtime(src_path)?)
         .compression_method(zip::CompressionMethod::Deflated)
         .compression_level(Some(9)),
     )?;

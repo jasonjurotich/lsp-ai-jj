@@ -109,6 +109,10 @@ pub(super) async fn do_code_action_action_resolve(
     response.insert_text.clone(),
   );
 
+  #[expect(
+    clippy::mutable_key_type,
+    reason = "lsp_types::WorkspaceEdit keys its changes by Uri"
+  )]
   let changes = HashMap::from([(data.text_document.uri, vec![edit])]);
 
   Ok(CodeAction {

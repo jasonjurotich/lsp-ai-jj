@@ -16,7 +16,7 @@ mod vector_store;
 #[derive(Clone, Debug)]
 pub(crate) enum PromptType {
   ContextAndCode,
-  FIM,
+  Fim,
 }
 
 #[derive(Clone)]
@@ -50,7 +50,7 @@ pub(crate) struct FIMPrompt {
 
 #[derive(Debug)]
 pub(crate) enum Prompt {
-  FIM(FIMPrompt),
+  Fim(FIMPrompt),
   ContextAndCode(ContextAndCodePrompt),
 }
 
@@ -81,7 +81,7 @@ impl TryFrom<Prompt> for FIMPrompt {
 
   fn try_from(value: Prompt) -> Result<Self, Self::Error> {
     match value {
-      Prompt::FIM(fim) => Ok(fim),
+      Prompt::Fim(fim) => Ok(fim),
       _ => anyhow::bail!("cannot convert Prompt into FIMPrompt"),
     }
   }
@@ -92,7 +92,7 @@ impl<'a> TryFrom<&'a Prompt> for &'a FIMPrompt {
 
   fn try_from(value: &'a Prompt) -> Result<Self, Self::Error> {
     match value {
-      Prompt::FIM(fim) => Ok(fim),
+      Prompt::Fim(fim) => Ok(fim),
       _ => anyhow::bail!("cannot convert Prompt into FIMPrompt"),
     }
   }
@@ -174,7 +174,7 @@ impl Prompt {
   }
 
   pub(crate) fn default_fim() -> Self {
-    Self::FIM(FIMPrompt {
+    Self::Fim(FIMPrompt {
       prompt: r#"def test_context():\n    pass"#.to_string(),
       suffix: r#"def test_code():\n    "#.to_string(),
     })

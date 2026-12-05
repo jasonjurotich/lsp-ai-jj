@@ -1,7 +1,7 @@
 use super::*;
 
 pub(super) async fn do_completion(
-  transformer_backend: &Box<dyn TransformerBackend + Send + Sync>,
+  transformer_backend: &(dyn TransformerBackend + Send + Sync),
   memory_backend_tx: std::sync::mpsc::Sender<memory_worker::WorkerRequest>,
   request: &CompletionRequest,
   config: &Config,
@@ -79,7 +79,7 @@ pub(super) async fn do_completion(
 }
 
 pub(super) async fn do_generate(
-  transformer_backend: &Box<dyn TransformerBackend + Send + Sync>,
+  transformer_backend: &(dyn TransformerBackend + Send + Sync),
   memory_backend_tx: std::sync::mpsc::Sender<memory_worker::WorkerRequest>,
   request: &GenerationRequest,
   app_config: &Config,
@@ -130,7 +130,7 @@ pub(super) async fn do_generate(
         "" // Treat as empty history if no tags found
       }
     }
-    Prompt::FIM(_) => {
+    Prompt::Fim(_) => {
       warn!("do_generate called with FIM prompt, history processing skipped.");
       "" // No history relevant for FIM
     }

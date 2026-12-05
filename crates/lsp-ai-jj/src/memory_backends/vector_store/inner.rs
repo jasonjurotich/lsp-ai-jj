@@ -110,7 +110,7 @@ impl VectorStoreInner {
               }
               #[cfg(not(feature = "simsimd"))]
               {
-                OrderedFloat(dot_product(&vec1, &vec2))
+                OrderedFloat(dot_product(vec1, vec2))
               }
             }
             (StoredChunkVec::Binary(vec1), StoredChunkVec::Binary(vec2)) => {
@@ -126,7 +126,7 @@ impl VectorStoreInner {
               #[cfg(not(feature = "simsimd"))]
               {
                 OrderedFloat(
-                  (embedding.len() - hamming_distance(&vec1, &vec2)) as f32,
+                  (embedding.len() - hamming_distance(vec1, vec2)) as f32,
                 )
               }
             }
@@ -170,7 +170,7 @@ impl VectorStoreInner {
               }
               #[cfg(not(feature = "simsimd"))]
               {
-                OrderedFloat(dot_product(&b_f32, &embedding) as f32)
+                OrderedFloat(dot_product(&b_f32, &embedding))
               }
             }
             StoredChunkVec::F32(_) => {

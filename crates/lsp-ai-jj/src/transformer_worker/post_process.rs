@@ -91,7 +91,7 @@ pub(super) fn post_process_response(
         response
       }
     }
-    Prompt::FIM(fim) => {
+    Prompt::Fim(fim) => {
       let response = if config.remove_duplicate_start {
         post_process_start(response, &fim.prompt)
       } else {

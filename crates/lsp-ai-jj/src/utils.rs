@@ -7,9 +7,7 @@ use std::sync::LazyLock;
 use tokio::runtime;
 use tree_sitter::Tree;
 
-use crate::{
-  config::ChatMessage, memory_backends::ContextAndCodePrompt, splitters::Chunk,
-};
+use crate::{config::ChatMessage, memory_backends::ContextAndCodePrompt};
 
 pub(crate) static TOKIO_RUNTIME: LazyLock<runtime::Runtime> =
   LazyLock::new(|| {
@@ -47,7 +45,7 @@ pub(crate) fn format_chat_messages(
     .map(|m| {
       ChatMessage::new(
         m.role.to_owned(),
-        format_prompt_in_str(&m.content, &prompt),
+        format_prompt_in_str(&m.content, prompt),
       )
     })
     .collect()
@@ -61,16 +59,12 @@ pub(crate) fn format_prompt_in_str(
     .replace("{CODE}", &prompt.code)
     .replace(
       "{SELECTED_TEXT}",
-      prompt
-        .selected_text
-        .as_ref()
-        .map(|x| x.as_str())
-        .unwrap_or_default(),
+      prompt.selected_text.as_deref().unwrap_or_default(),
     )
 }
 
 pub(crate) fn format_prompt(prompt: &ContextAndCodePrompt) -> String {
-  format!("{}\n\n{}", &prompt.context, &prompt.code)
+  format!("{}\n\n{}", prompt.context, prompt.code)
 }
 
 pub(crate) fn parse_tree(
@@ -119,12 +113,12 @@ pub(crate) fn validate_file_exists(path: &str) -> anyhow::Result<PathBuf> {
 
 pub(crate) fn merge_json(a: &mut Value, b: &Value) {
   match (a, b) {
-    (&mut Value::Object(ref mut a), &Value::Object(ref b)) => {
+    (&mut Value::Object(ref mut a), Value::Object(b)) => {
       for (k, v) in b {
         merge_json(a.entry(k.clone()).or_insert(Value::Null), v);
       }
     }
-    (&mut Value::Array(ref mut a), &Value::Array(ref b)) => {
+    (&mut Value::Array(ref mut a), Value::Array(b)) => {
       a.extend(b.clone());
     }
     (a, b) => {

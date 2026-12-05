@@ -1,7 +1,7 @@
 use anyhow::Result;
 use std::{
   io::{Read, Write},
-  process::{ChildStdin, ChildStdout, Command, Stdio},
+  process::{ChildStdin, ChildStdout},
 };
 
 // Note if you get an empty response with no error, that typically means
@@ -35,9 +35,8 @@ pub fn read_response(stdout: &mut ChildStdout) -> Result<String> {
 }
 
 pub fn send_message(stdin: &mut ChildStdin, message: &str) -> Result<()> {
-  stdin.write_all(
-    format!("Content-Length: {}\r\n", message.as_bytes().len(),).as_bytes(),
-  )?;
+  stdin
+    .write_all(format!("Content-Length: {}\r\n", message.len(),).as_bytes())?;
   stdin.write_all("\r\n".as_bytes())?;
   stdin.write_all(message.as_bytes())?;
   Ok(())

@@ -4,20 +4,8 @@ impl Config {
   pub(crate) fn default_with_file_store_without_models() -> Self {
     Self {
       config: ValidConfig {
+        logging: Logging::default(),
         memory: ValidMemoryBackend::FileStore(FileStore { crawl: None }),
-        models: HashMap::new(),
-        completion: None,
-        actions: vec![],
-        chats: vec![],
-      },
-      client_params: ValidClientParams { root_uri: None },
-    }
-  }
-
-  pub(crate) fn default_with_vector_store(vector_store: VectorStore) -> Self {
-    Self {
-      config: ValidConfig {
-        memory: ValidMemoryBackend::VectorStore(vector_store),
         models: HashMap::new(),
         completion: None,
         actions: vec![],
