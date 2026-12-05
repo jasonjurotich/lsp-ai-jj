@@ -46,7 +46,7 @@ impl VectorStore {
             continue;
           }
 
-          for uri in file_uris {
+          for uri in file_uris.drain(..) {
             let chunks = {
               let file_map = task_file_store.file_map().read();
               let file = match file_map
@@ -164,8 +164,6 @@ impl VectorStore {
               }
             }
           }
-
-          file_uris.clear();
         }
       }
     });
