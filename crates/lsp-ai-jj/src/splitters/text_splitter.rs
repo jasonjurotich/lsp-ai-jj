@@ -20,18 +20,21 @@ impl TextSplitter {
     chunk_size: usize,
     chunk_overlap: usize,
   ) -> anyhow::Result<Self> {
-    let chunk_config = ChunkConfig::new(chunk_size)
-      .with_overlap(chunk_overlap)
-      .with_context(|| {
-        format!(
-          "invalid splitter config: chunk_overlap {chunk_overlap} must be \
-           smaller than chunk_size {chunk_size}"
-        )
-      })?;
+    // ChunkConfig is not Clone, so each splitter gets its own.
+    let chunk_config = || {
+      ChunkConfig::new(chunk_size)
+        .with_overlap(chunk_overlap)
+        .with_context(|| {
+          format!(
+            "invalid splitter config: chunk_overlap {chunk_overlap} must be \
+             smaller than chunk_size {chunk_size}"
+          )
+        })
+    };
     Ok(Self {
       chunk_size,
-      text: text_splitter::TextSplitter::new(chunk_config.clone()),
-      markdown: MarkdownSplitter::new(chunk_config),
+      text: text_splitter::TextSplitter::new(chunk_config()?),
+      markdown: MarkdownSplitter::new(chunk_config()?),
     })
   }
 }

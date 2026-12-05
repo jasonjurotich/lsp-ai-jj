@@ -73,8 +73,7 @@ pub(super) async fn do_completion(
   let result = serde_json::to_value(result).unwrap();
   Ok(Response {
     id: request.id.clone(),
-    result: Some(result),
-    error: None,
+    response_result: Ok(result),
   })
 }
 
@@ -275,8 +274,7 @@ pub(super) async fn do_generate(
   info!("do_generate: Result serialized ok. Returning Ok(Response).");
   Ok(Response {
     id: request.id.clone(),
-    result: Some(result),
-    error: None,
+    response_result: Ok(result),
   })
 }
 

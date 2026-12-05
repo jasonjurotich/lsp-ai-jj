@@ -52,3 +52,5 @@ stress_test = []
 
 [dev-dependencies]
 assert_cmd = "2.0.14"
+# `#[tokio::test]` (SurrealDB used to switch `macros` on by unification).
+tokio = { version = "1.36.0", features = ["macros"] }

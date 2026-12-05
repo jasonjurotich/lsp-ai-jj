@@ -47,13 +47,13 @@ async fn test_do_completion() -> anyhow::Result<()> {
 
   assert_eq!(
     " x * y",
-    result.result.clone().unwrap()["items"][0]["textEdit"]["newText"]
+    result.response_result.clone().unwrap()["items"][0]["textEdit"]["newText"]
       .as_str()
       .unwrap()
   );
   assert_eq!(
     "    return",
-    result.result.unwrap()["items"][0]["filterText"]
+    result.response_result.unwrap()["items"][0]["filterText"]
       .as_str()
       .unwrap()
   );
@@ -120,7 +120,9 @@ async fn test_do_generate() -> anyhow::Result<()> {
 
   assert_eq!(
     " x * y",
-    result.result.unwrap()["generatedText"].as_str().unwrap()
+    result.response_result.unwrap()["generatedText"]
+      .as_str()
+      .unwrap()
   );
 
   Ok(())

@@ -167,8 +167,7 @@ pub(super) async fn do_code_action_resolve(
     };
   Ok(Response {
     id: request.id.clone(),
-    result: Some(serde_json::to_value(action).unwrap()),
-    error: None,
+    response_result: Ok(serde_json::to_value(action).unwrap()),
   })
 }
 
@@ -232,7 +231,6 @@ pub(super) async fn do_code_action_request(
 
   Ok(Response {
     id: request.id.clone(),
-    result: Some(serde_json::to_value(&code_actions).unwrap()),
-    error: None,
+    response_result: Ok(serde_json::to_value(&code_actions).unwrap()),
   })
 }

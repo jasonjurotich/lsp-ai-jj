@@ -67,7 +67,6 @@ pub(crate) struct TreeSitter {
   pub(crate) chunk_overlap: usize,
 }
 
-
 #[derive(Debug, Clone, Deserialize)]
 pub(crate) struct TextSplitter {
   #[serde(default = "chunk_size_default")]
@@ -129,10 +128,6 @@ pub(crate) struct VectorStore {
 }
 
 #[derive(Debug, Clone, Deserialize)]
-#[expect(
-  clippy::enum_variant_names,
-  reason = "variants mirror the backend types and their config keys"
-)]
 pub(crate) enum ValidMemoryBackend {
   #[serde(rename = "file_store")]
   FileStore(FileStore),

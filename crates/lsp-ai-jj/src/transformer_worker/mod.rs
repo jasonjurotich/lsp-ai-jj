@@ -208,8 +208,7 @@ fn do_run(
             if let Err(e) =
               connection.sender.send(Message::Response(Response {
                 id: completion_request.id.clone(),
-                result: Some(result),
-                error: None,
+                response_result: Ok(result),
               }))
             {
               error!("sending empty response for completion request: {e:?}");
@@ -280,8 +279,7 @@ async fn dispatch_request(
       error!("generating response: {e:?}");
       Response {
         id: request.get_id(),
-        result: None,
-        error: Some(e.to_response_error(-32603)),
+        response_result: Err(e.to_response_error(-32603)),
       }
     }
   };
