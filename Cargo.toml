@@ -43,3 +43,6 @@ surrealdb-datastore = { git = "https://github.com/jasonjurotich/fork-surrealdb",
 surrealdb-expr = { git = "https://github.com/jasonjurotich/fork-surrealdb", branch = "jjir" }
 surrealkv = { git = "https://github.com/jasonjurotich/fork-surrealkv", branch = "jjir" }
 surrealkv-compat-rocksdb = { git = "https://github.com/jasonjurotich/fork-surrealkv", branch = "jjir" }
+# geo 0.34 -> rstar 0.14 -> heapless 0.9.4 (RUSTSEC-2026-0574..0582): upstream
+# revision 0.30.0 pins geo 0.32, so fork-surrealdb needs fork-revision too.
+revision = { git = "https://github.com/jasonjurotich/fork-revision", branch = "jjir" }
