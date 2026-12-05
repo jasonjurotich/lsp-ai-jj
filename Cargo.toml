@@ -10,14 +10,25 @@ repository = "https://github.com/SilasMarvin/lsp-ai"
 readme = "README.md"
 authors = ["Silas Marvin <silas.marvin@dmarvin.net>"]
 
-[profile.dev.package]
-# This speeds up `cargo xtask dist`.
-miniz_oxide.opt-level = 3
-
 [profile.release]
-incremental = true
-# Set this to 1 or 2 to get more useful backtraces in debugger.
-debug = 0
+# Shared build standard (full_rust_terminal_config_private/buildcache/STANDARD.md)
+opt-level = 3
+lto = false
+codegen-units = 16
+debug = "line-tables-only"
+strip = "none"
+panic = "unwind"
+incremental = false
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# This speeds up `cargo xtask dist`.
+[profile.dev.package.miniz_oxide]
+opt-level = 3
 
 # ═══════════════════════════════════════════════════════════════════════════
 # PATCHES — PURE RUST, copied from rudoc (owner rules). SurrealDB's C parts
