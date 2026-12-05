@@ -4,7 +4,7 @@ use lsp_types::{Range, TextDocumentIdentifier, TextDocumentPositionParams};
 use parking_lot::{Mutex, RwLock};
 use ropey::Rope;
 use serde_json::Value;
-use std::{collections::HashMap, io::Read, str::FromStr};
+use std::{collections::HashMap, io::Read};
 use tracing::{error, instrument, warn};
 use tree_sitter::{InputEdit, Point, Tree};
 

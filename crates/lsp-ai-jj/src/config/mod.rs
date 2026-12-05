@@ -127,8 +127,6 @@ pub(crate) enum ValidMemoryBackend {
   FileStore(FileStore),
   #[serde(rename = "vector_store")]
   VectorStore(VectorStore),
-  #[serde(rename = "postgresml")]
-  PostgresML(PostgresML),
   #[serde(rename = "surrealdb_store")] // New variant
   SurrealDbStore(SurrealDbConfig),
 }
@@ -191,23 +189,6 @@ pub(crate) struct Crawl {
   pub(crate) max_crawl_memory: u64,
   #[serde(default)]
   pub(crate) all_files: bool,
-}
-
-#[derive(Clone, Debug, Deserialize)]
-pub(crate) struct PostgresMLEmbeddingModel {
-  pub(crate) model: String,
-  pub(crate) embed_parameters: Option<Value>,
-  pub(crate) query_parameters: Option<Value>,
-}
-
-#[derive(Clone, Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub(crate) struct PostgresML {
-  pub(crate) database_url: Option<String>,
-  pub(crate) crawl: Option<Crawl>,
-  #[serde(default)]
-  pub(crate) splitter: ValidSplitter,
-  pub(crate) embedding_model: Option<PostgresMLEmbeddingModel>,
 }
 
 #[derive(Clone, Debug, Deserialize)]
@@ -397,7 +378,10 @@ impl Default for Logging {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ValidConfig {
+  // Accepted for compatibility with existing editor configs; no logger is
+  // installed (stdout is the LSP channel), so nothing reads it.
   #[serde(default)]
+  #[expect(dead_code, reason = "accepted but unused: no logger is installed")]
   pub(crate) logging: Logging,
   pub(crate) memory: ValidMemoryBackend,
   pub(crate) models: HashMap<String, ValidModel>,

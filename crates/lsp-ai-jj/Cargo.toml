@@ -16,16 +16,7 @@ ropey = "1.6.1"
 serde = "1.0.190"
 serde_json = "1.0.108"
 parking_lot = "0.12.1"
-directories = "6.0.0"
-
-tracing-subscriber = { version = "0.3.18", features = [
-  "env-filter",
-  "fmt",
-  "registry",
-] }
 tracing = "0.1.40"
-tracing-error = "0.2.1"
-tracing-appender = "0.2.3"
 
 reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "rustls-no-provider", "http2", "charset"] }
 # Post-quantum TLS (X25519MLKEM768 first), pure Rust (owner rule 2026-12-04)

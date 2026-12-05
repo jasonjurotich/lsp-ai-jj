@@ -73,10 +73,6 @@ pub(crate) fn format_prompt(prompt: &ContextAndCodePrompt) -> String {
   format!("{}\n\n{}", &prompt.context, &prompt.code)
 }
 
-pub(crate) fn chunk_to_id(uri: &str, chunk: &Chunk) -> String {
-  format!("{uri}#{}-{}", chunk.range.start_byte, chunk.range.end_byte)
-}
-
 pub(crate) fn parse_tree(
   uri: &str,
   contents: &str,

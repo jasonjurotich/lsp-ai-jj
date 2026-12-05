@@ -1,6 +1,5 @@
 use anyhow::Result;
 use clap::Parser;
-use directories::ProjectDirs;
 use lsp_server::{
   Connection, ExtractError, Message, Notification, Request, RequestId,
 };
@@ -21,12 +20,6 @@ use std::{
 };
 
 use tracing::{error, info};
-use tracing_appender::rolling;
-use tracing_appender::{self, non_blocking, non_blocking::WorkerGuard};
-use tracing_error::ErrorLayer;
-use tracing_subscriber::{
-  EnvFilter, layer::SubscriberExt, util::SubscriberInitExt,
-};
 
 mod config;
 mod crawl;

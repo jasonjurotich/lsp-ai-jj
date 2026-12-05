@@ -150,11 +150,6 @@ impl TryFrom<Config> for Box<dyn MemoryBackend + Send + Sync> {
           configuration,
         )?))
       }
-      // Removed 2026-12-04: pgml needs OpenSSL, C SQLite and old sqlx/rustls
-      // 0.21 (owner rule: pure Rust, post-quantum TLS only).
-      ValidMemoryBackend::PostgresML(_) => anyhow::bail!(
-        "the PostgresML backend was removed: it needs C (OpenSSL, SQLite)"
-      ),
       ValidMemoryBackend::SurrealDbStore(surreal_config) => {
         info!("Initializing SurrealDbStore memory backend.");
         let store = crate::utils::TOKIO_RUNTIME.block_on(
