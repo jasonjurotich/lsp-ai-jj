@@ -46,3 +46,13 @@ surrealkv-compat-rocksdb = { git = "https://github.com/jasonjurotich/fork-surrea
 # geo 0.34 -> rstar 0.14 -> heapless 0.9.4 (RUSTSEC-2026-0574..0582): upstream
 # revision 0.30.0 pins geo 0.32, so fork-surrealdb needs fork-revision too.
 revision = { git = "https://github.com/jasonjurotich/fork-revision", branch = "jjir" }
+# Shared with every SurrealDB 4 embedder (domuviv2-87, fork-surrealdb jjir
+# a47412423, 2026-12-05): geo-types without old rstar/heapless, surrealmx
+# without bincode/C lz4, object_store without humantime, diskann forks.
+geo-types = { git = "https://github.com/jasonjurotich/fork-geo-types", branch = "jjir" }
+surrealmx = { git = "https://github.com/jasonjurotich/fork-surrealmx", branch = "jjir" }
+object_store = { git = "https://github.com/apache/arrow-rs-object-store", rev = "f6512e7d8dcc8cda06901f14cbbd7038c636359f" }
+diskann = { git = "https://github.com/jasonjurotich/fork-diskann", branch = "jjir" }
+diskann-utils = { git = "https://github.com/jasonjurotich/fork-diskann", branch = "jjir" }
+diskann-vector = { git = "https://github.com/jasonjurotich/fork-diskann", branch = "jjir" }
+diskann-wide = { git = "https://github.com/jasonjurotich/fork-diskann", branch = "jjir" }
