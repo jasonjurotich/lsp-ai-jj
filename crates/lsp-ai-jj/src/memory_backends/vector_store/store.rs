@@ -165,7 +165,7 @@ impl VectorStore {
             }
           }
 
-          file_uris = vec![];
+          file_uris.clear();
         }
       }
     });

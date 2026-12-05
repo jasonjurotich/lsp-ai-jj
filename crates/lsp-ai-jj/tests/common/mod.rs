@@ -27,7 +27,7 @@ pub fn read_response(stdout: &mut ChildStdout) -> Result<String> {
       {
         content_length =
           Some(String::from_utf8(buf[16..len - 4].to_vec())?.parse::<usize>()?);
-        buf = vec![];
+        buf.clear();
       }
     }
   }
