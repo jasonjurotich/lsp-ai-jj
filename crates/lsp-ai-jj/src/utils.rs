@@ -1,11 +1,10 @@
 use std::path::PathBuf;
 
-use anyhow::{Context, anyhow};
+use anyhow::anyhow;
 use lsp_server::ResponseError;
 use serde_json::Value;
 use std::sync::LazyLock;
 use tokio::runtime;
-use tree_sitter::Tree;
 
 use crate::{config::ChatMessage, memory_backends::ContextAndCodePrompt};
 
@@ -65,20 +64,6 @@ pub(crate) fn format_prompt_in_str(
 
 pub(crate) fn format_prompt(prompt: &ContextAndCodePrompt) -> String {
   format!("{}\n\n{}", prompt.context, prompt.code)
-}
-
-pub(crate) fn parse_tree(
-  uri: &str,
-  contents: &str,
-  old_tree: Option<&Tree>,
-) -> anyhow::Result<Tree> {
-  let path = std::path::Path::new(uri);
-  let extension = path.extension().map(|x| x.to_string_lossy());
-  let extension = extension.as_deref().unwrap_or("");
-  let mut parser = utils_tree_sitter::get_parser_for_extension(extension)?;
-  parser
-    .parse(contents, old_tree)
-    .with_context(|| format!("parsing tree failed for {uri}"))
 }
 
 pub(crate) fn format_file_chunk(

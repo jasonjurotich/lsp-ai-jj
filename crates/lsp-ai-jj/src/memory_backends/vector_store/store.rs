@@ -13,10 +13,9 @@ impl VectorStore {
       Arc::new(vector_store_config.splitter.clone().try_into()?);
     let embedding_model: Arc<Box<dyn EmbeddingModel + Send + Sync>> =
       Arc::new(vector_store_config.embedding_model.try_into()?);
-    let file_store = Arc::new(FileStore::new_with_params(
+    let file_store = Arc::new(FileStore::new(
       config::FileStore::new_without_crawl(),
       config.clone(),
-      AdditionalFileStoreParams::new(splitter.does_use_tree_sitter()),
     )?);
     let vector_store = Arc::new(RwLock::new(VectorStoreInner::new(
       vector_store_config.data_type,
@@ -59,7 +58,7 @@ impl VectorStore {
                   continue;
                 }
               };
-              task_splitter.split(file)
+              task_splitter.split(&uri, file)
             };
             let chunks_size = chunks.len();
 

@@ -6,12 +6,11 @@ use ropey::Rope;
 use serde_json::Value;
 use std::{collections::HashMap, io::Read};
 use tracing::{error, instrument, warn};
-use tree_sitter::{InputEdit, Point, Tree};
 
 use crate::{
   config::{self, Config},
   crawl::Crawl,
-  utils::{parse_tree, tokens_to_estimated_characters},
+  utils::tokens_to_estimated_characters,
 };
 
 use super::{
@@ -19,39 +18,22 @@ use super::{
   PromptType,
 };
 
-#[derive(Default)]
-pub(crate) struct AdditionalFileStoreParams {
-  build_tree: bool,
-}
-
-impl AdditionalFileStoreParams {
-  pub(crate) fn new(build_tree: bool) -> Self {
-    Self { build_tree }
-  }
-}
-
 #[derive(Clone)]
 pub(crate) struct File {
   rope: Rope,
-  tree: Option<Tree>,
 }
 
 impl File {
-  fn new(rope: Rope, tree: Option<Tree>) -> Self {
-    Self { rope, tree }
+  fn new(rope: Rope) -> Self {
+    Self { rope }
   }
 
   pub(crate) fn rope(&self) -> &Rope {
     &self.rope
   }
-
-  pub(crate) fn tree(&self) -> Option<&Tree> {
-    self.tree.as_ref()
-  }
 }
 
 pub(crate) struct FileStore {
-  params: AdditionalFileStoreParams,
   file_map: RwLock<HashMap<String, File>>,
   accessed_files: Mutex<IndexSet<String>>,
   crawl: Option<Mutex<Crawl>>,
@@ -67,28 +49,6 @@ impl FileStore {
       .take()
       .map(|x| Mutex::new(Crawl::new(x, config.clone())));
     let s = Self {
-      params: AdditionalFileStoreParams::default(),
-      file_map: RwLock::new(HashMap::new()),
-      accessed_files: Mutex::new(IndexSet::new()),
-      crawl,
-    };
-    if let Err(e) = s.maybe_do_crawl(None) {
-      error!("{e:?}")
-    }
-    Ok(s)
-  }
-
-  pub(crate) fn new_with_params(
-    mut file_store_config: config::FileStore,
-    config: Config,
-    params: AdditionalFileStoreParams,
-  ) -> anyhow::Result<Self> {
-    let crawl = file_store_config
-      .crawl
-      .take()
-      .map(|x| Mutex::new(Crawl::new(x, config.clone())));
-    let s = Self {
-      params,
       file_map: RwLock::new(HashMap::new()),
       accessed_files: Mutex::new(IndexSet::new()),
       crawl,
@@ -100,23 +60,10 @@ impl FileStore {
   }
 
   fn add_new_file(&self, uri: &str, contents: String) {
-    let tree = if self.params.build_tree {
-      match parse_tree(uri, &contents, None) {
-        Ok(tree) => Some(tree),
-        Err(e) => {
-          warn!(
-            "Failed to parse tree for {uri} with error {e}, falling back to no tree"
-          );
-          None
-        }
-      }
-    } else {
-      None
-    };
     self
       .file_map
       .write()
-      .insert(uri.to_string(), File::new(Rope::from_str(&contents), tree));
+      .insert(uri.to_string(), File::new(Rope::from_str(&contents)));
     self.accessed_files.lock().insert(uri.to_string());
   }
 

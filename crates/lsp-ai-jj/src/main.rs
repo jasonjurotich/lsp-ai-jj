@@ -139,7 +139,6 @@ fn main() -> Result<()> {
   // Its own capabilities (what Helix features are available).
   // initializationOptions: This is where Helix packages up the configuration you defined under [language-server.lsp-ai-jj.config] in your languages.toml and sends it back to the server, usually as a JSON Value.
   // Return Value: The connection.initialize function waits for Helix's response and returns the entire response payload (client capabilities + initialization options) as a serde_json::Value. This Value is stored in the initialization_args variable.
-  // Surrealdb config arguments are also sent in this Value
   let initialization_args = connection.initialize(server_capabilities)?;
 
   if let Err(e) =
@@ -169,8 +168,7 @@ fn main_loop(connection: Connection, args: serde_json::Value) -> Result<()> {
 
   // Setup the transformer worker
   // This looks at the [memory] section of your parsed config.
-  // It creates the instance of the specific backend you chose (e.g., SurrealDbStore, FileStore).
-  // If creating SurrealDbStore, this is where SurrealDbStore::new() is called, which connects to your SurrealDB database. So yes, this "activates" the database connection.
+  // It creates the instance of the specific backend you chose (FileStore or VectorStore).
   let memory_backend: Box<dyn MemoryBackend + Send + Sync> =
     config.clone().try_into()?;
 

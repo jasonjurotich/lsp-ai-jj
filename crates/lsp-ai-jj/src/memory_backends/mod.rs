@@ -8,8 +8,6 @@ use crate::config::{Config, ValidMemoryBackend};
 
 use tracing::info;
 
-mod surrealdb_store;
-
 pub(crate) mod file_store;
 mod vector_store;
 
@@ -149,13 +147,6 @@ impl TryFrom<Config> for Box<dyn MemoryBackend + Send + Sync> {
           vector_store_config,
           configuration,
         )?))
-      }
-      ValidMemoryBackend::SurrealDbStore(surreal_config) => {
-        info!("Initializing SurrealDbStore memory backend.");
-        let store = crate::utils::TOKIO_RUNTIME.block_on(
-          surrealdb_store::SurrealDbStore::new(surreal_config, configuration),
-        )?;
-        Ok(Box::new(store))
       }
     }
   }

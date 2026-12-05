@@ -36,7 +36,7 @@ use crate::{
 
 use super::{
   ContextAndCodePrompt, FIMPrompt, MemoryBackend, Prompt, PromptType,
-  file_store::{AdditionalFileStoreParams, FileStore},
+  file_store::FileStore,
 };
 
 type IndexMap<K, V> = indexmap::IndexMap<K, V, FxBuildHasher>;

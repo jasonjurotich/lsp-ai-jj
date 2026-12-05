@@ -32,6 +32,9 @@ impl Default for PostProcess {
   }
 }
 
+/// `tree_sitter` is still accepted so existing editor configs keep working,
+/// but tree-sitter (C) is gone: it maps to the pure-Rust text splitter
+/// (see `splitters::build`), which logs the substitution once.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "type")]
 pub(crate) enum ValidSplitter {
@@ -43,7 +46,7 @@ pub(crate) enum ValidSplitter {
 
 impl Default for ValidSplitter {
   fn default() -> Self {
-    ValidSplitter::TreeSitter(TreeSitter::default())
+    ValidSplitter::TextSplitter(TextSplitter::default())
   }
 }
 
@@ -55,6 +58,7 @@ const fn chunk_overlap_default() -> usize {
   0
 }
 
+/// Legacy `tree_sitter` splitter settings, served by the pure-Rust splitter.
 #[derive(Debug, Clone, Deserialize)]
 pub(crate) struct TreeSitter {
   #[serde(default = "chunk_size_default")]
@@ -63,19 +67,22 @@ pub(crate) struct TreeSitter {
   pub(crate) chunk_overlap: usize,
 }
 
-impl Default for TreeSitter {
-  fn default() -> Self {
-    Self {
-      chunk_size: 1500,
-      chunk_overlap: 0,
-    }
-  }
-}
 
 #[derive(Debug, Clone, Deserialize)]
 pub(crate) struct TextSplitter {
   #[serde(default = "chunk_size_default")]
   pub(crate) chunk_size: usize,
+  #[serde(default = "chunk_overlap_default")]
+  pub(crate) chunk_overlap: usize,
+}
+
+impl Default for TextSplitter {
+  fn default() -> Self {
+    Self {
+      chunk_size: chunk_size_default(),
+      chunk_overlap: chunk_overlap_default(),
+    }
+  }
 }
 
 #[derive(Debug, Clone, Deserialize, Default)]
@@ -131,8 +138,6 @@ pub(crate) enum ValidMemoryBackend {
   FileStore(FileStore),
   #[serde(rename = "vector_store")]
   VectorStore(VectorStore),
-  #[serde(rename = "surrealdb_store")] // New variant
-  SurrealDbStore(SurrealDbConfig),
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -193,32 +198,6 @@ pub(crate) struct Crawl {
   pub(crate) max_crawl_memory: u64,
   #[serde(default)]
   pub(crate) all_files: bool,
-}
-
-#[derive(Clone, Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub(crate) struct SurrealDbConfig {
-  // Connection details (use appropriate types based on surrealdb::opt::connect)
-  pub(crate) endpoint: String, // e.g., "ws://localhost:8000" or "file://..."
-  pub(crate) username: Option<String>, // Changed to Option
-  pub(crate) password: Option<String>, // Changed to Option
-  pub(crate) namespace: Option<String>, // Changed to Option
-  pub(crate) database: Option<String>, // Changed to Option
-  // Info needed by the backend logic
-  pub(crate) table_name: String, // e.g., "code_chunks"
-  // The name used in `DEFINE MODEL ml::your_model_name ...` inside SurrealDB
-  pub(crate) embedding_model_name: String, // e.g., "ml::minilm_embedder"
-
-  // --- NEW FIELDS ---
-  /// Local file path OR http(s) URL to the ONNX model file.
-  /// Example: "file:///path/to/your/downloaded/model.onnx"
-  /// Example: "https://huggingface.co/.../resolve/main/model.onnx"
-  pub(crate) model_onnx_location: String,
-  /// The dimension size of the embedding vector (e.g., 384 for all-MiniLM-L12-v2)
-  pub(crate) embedding_dimension: u32,
-
-  #[serde(default)] // Use default splitter config if not specified in TOML
-  pub(crate) splitter: ValidSplitter,
 }
 
 #[derive(Clone, Debug, Deserialize, Default)]

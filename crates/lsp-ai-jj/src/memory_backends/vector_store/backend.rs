@@ -34,7 +34,7 @@ impl MemoryBackend for VectorStore {
 
     let file_map = self.file_store.file_map().read();
     let file = file_map.get(&uri).context("file not found")?;
-    let chunks = self.splitter.split(file);
+    let chunks = self.splitter.split(&uri, file);
     self.upsert_chunks(&uri, chunks);
 
     if let Err(e) = self.maybe_do_crawl(Some(uri)) {
