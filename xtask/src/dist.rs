@@ -43,9 +43,11 @@ fn dist_server(sh: &Shell, release: &str, target: &Target) -> anyhow::Result<()>
     //   * on Linux, this blows up the binary size from 8MB to 43MB, which is unreasonable.
     // let _e = sh.push_env("CARGO_PROFILE_RELEASE_DEBUG", "1");
 
-    if target.name.contains("-linux-") {
-        env::set_var("CC", "clang");
-    }
+    // Scoped to the shell that runs cargo (no process-wide `set_var`).
+    let _cc = target
+        .name
+        .contains("-linux-")
+        .then(|| sh.push_env("CC", "clang"));
 
     let target_name = &target.name;
     cmd!(sh, "cargo build --manifest-path ./crates/lsp-ai-jj/Cargo.toml --bin lsp-ai-jj --target {target_name} --release").run()?;
