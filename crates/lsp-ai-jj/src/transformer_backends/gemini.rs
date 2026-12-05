@@ -108,7 +108,7 @@ impl Gemini {
     messages: Vec<GeminiContent>,
     params: GeminiRunParams,
   ) -> anyhow::Result<String> {
-    let client = reqwest::Client::new();
+    let client = crate::utils::http_client();
     let token = self.get_token()?;
     let params = json!({
          "contents": messages,

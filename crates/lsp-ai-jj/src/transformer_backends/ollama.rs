@@ -78,7 +78,7 @@ impl Ollama {
     prompt: &str,
     params: OllamaRunParams,
   ) -> anyhow::Result<String> {
-    let client = reqwest::Client::new();
+    let client = crate::utils::http_client();
     let params = json!({
         "model": self.configuration.model,
         "prompt": prompt,
@@ -134,7 +134,7 @@ impl Ollama {
     messages: Vec<ChatMessage>,
     params: OllamaRunParams,
   ) -> anyhow::Result<String> {
-    let client = reqwest::Client::new();
+    let client = crate::utils::http_client();
     let params = json!({
         "model": self.configuration.model,
         "system": params.system,

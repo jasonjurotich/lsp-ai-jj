@@ -126,3 +126,14 @@ pub(crate) fn merge_json(a: &mut Value, b: &Value) {
     }
   }
 }
+
+/// The HTTP client every backend uses. It runs on the post-quantum,
+/// pure-Rust TLS provider (oxitls), installed here as well as in `main` so
+/// that code paths which never run `main` (unit tests) have it too.
+pub(crate) fn http_client() -> reqwest::Client {
+  static CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
+    let _ = oxitls_rustcrypto_provider::provider().install_default();
+    reqwest::Client::new()
+  });
+  CLIENT.clone()
+}

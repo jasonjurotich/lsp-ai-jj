@@ -47,7 +47,7 @@ impl EmbeddingModel for Ollama {
       EmbeddingPurpose::Storage => &self.config.prefix.storage,
       EmbeddingPurpose::Retrieval => &self.config.prefix.retrieval,
     };
-    let client = reqwest::Client::new();
+    let client = crate::utils::http_client();
     for item in batch {
       let prompt = format!("{prefix}{item}");
       let res: EmbedResponse = client

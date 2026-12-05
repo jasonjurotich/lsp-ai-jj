@@ -65,7 +65,7 @@ impl MistralFIM {
     prompt: &FIMPrompt,
     params: MistralFIMRunParams,
   ) -> anyhow::Result<String> {
-    let client = reqwest::Client::new();
+    let client = crate::utils::http_client();
     let token = self.get_token()?;
     let params = json!({
         "prompt": prompt.prompt,

@@ -80,7 +80,7 @@ impl Anthropic {
     messages: Vec<ChatMessage>,
     params: AnthropicRunParams,
   ) -> anyhow::Result<String> {
-    let client = reqwest::Client::new();
+    let client = crate::utils::http_client();
     let token = if let Some(env_var_name) = &self.config.auth_token_env_var_name
     {
       std::env::var(env_var_name)?
