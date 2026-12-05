@@ -61,7 +61,7 @@
   },
   "dependencies": {
     "@types/vscode": "^1.85.0",
-    "uuid": "^9.0.1",
+    "uuid": "^14.0.3",
     "vscode-languageclient": "^9.0.1"
   }
 }
