@@ -5,7 +5,7 @@
 // libraries keep their keys in the shared compile cache (buildcache/STANDARD.md).
 fn main() {
   println!("cargo:rerun-if-changed=build.rs");
-  if std::env::var("TARGET").as_deref() == Ok("aarch64-apple-darwin") {
+  if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos") {
     println!("cargo:rustc-link-arg=-Wl,-no_compact_unwind");
   }
 }
