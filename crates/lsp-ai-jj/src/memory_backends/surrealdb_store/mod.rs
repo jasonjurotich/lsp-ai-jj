@@ -335,3 +335,6 @@ impl MemoryBackend for SurrealDbStore {
     }))
   }
 }
+
+#[cfg(test)]
+mod tests;

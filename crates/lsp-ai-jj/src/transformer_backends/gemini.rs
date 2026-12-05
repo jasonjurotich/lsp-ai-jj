@@ -231,6 +231,7 @@ mod test {
   use serde_json::json;
 
   #[tokio::test]
+  #[ignore = "live API: needs GEMINI_API_KEY and a current model"]
   async fn gemini_chat_do_generate() -> anyhow::Result<()> {
     let configuration: config::Gemini = serde_json::from_value(json!({
         "chat_endpoint": "https://generativelanguage.googleapis.com/v1beta/models/",

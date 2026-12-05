@@ -312,6 +312,7 @@ mod test {
   use serde_json::{from_value, json};
 
   #[tokio::test]
+  #[ignore = "live API: needs a valid OPENAI_API_KEY"]
   async fn open_ai_completion_do_generate() -> anyhow::Result<()> {
     let configuration: config::OpenAI = from_value(json!({
         "completions_endpoint": "https://api.openai.com/v1/completions",
@@ -329,6 +330,7 @@ mod test {
   }
 
   #[tokio::test]
+  #[ignore = "live API: needs a valid OPENAI_API_KEY"]
   async fn open_ai_chat_do_generate() -> anyhow::Result<()> {
     let configuration: config::OpenAI = serde_json::from_value(json!({
         "chat_endpoint": "https://api.openai.com/v1/chat/completions",

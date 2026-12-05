@@ -156,6 +156,7 @@ mod test {
   use serde_json::{from_value, json};
 
   #[tokio::test]
+  #[ignore = "live API: needs MISTRAL_API_KEY"]
   async fn mistral_fim_do_generate() -> anyhow::Result<()> {
     let configuration: config::MistralFIM = from_value(json!({
         "fim_endpoint": "https://api.mistral.ai/v1/fim/completions",

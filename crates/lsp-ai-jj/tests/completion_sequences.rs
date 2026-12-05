@@ -28,6 +28,7 @@ use std::process::{Command, Stdio};
 // - 7 textDocument/didChange notifications
 // - 1 textDocument/completion requests
 #[test]
+#[ignore = "runs the server against a local Ollama server"]
 fn test_chat_completion_sequence() -> Result<()> {
   let mut child = Command::new("cargo")
     .arg("run")
@@ -114,6 +115,7 @@ fn test_chat_completion_sequence() -> Result<()> {
 // - 3 textDocument/didChange notifications
 // - 1 textDocument/completion requests
 #[test]
+#[ignore = "runs the server against a local Ollama server"]
 fn test_fim_completion_sequence() -> Result<()> {
   let mut child = Command::new("cargo")
     .arg("run")
@@ -185,6 +187,7 @@ fn test_fim_completion_sequence() -> Result<()> {
 // - 7 textDocument/didChange notifications
 // - 1 textDocument/completion requests
 #[test]
+#[ignore = "runs the server against a local Ollama server"]
 fn test_completion_sequence() -> Result<()> {
   let mut child = Command::new("cargo")
     .arg("run")

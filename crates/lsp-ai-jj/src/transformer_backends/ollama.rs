@@ -258,6 +258,7 @@ mod test {
   use serde_json::{from_value, json};
 
   #[tokio::test]
+  #[ignore = "needs a local Ollama server"]
   async fn ollama_completion_do_generate() -> anyhow::Result<()> {
     let configuration: config::Ollama = from_value(json!({
         "model": "llama3",
@@ -275,6 +276,7 @@ mod test {
   }
 
   #[tokio::test]
+  #[ignore = "needs a local Ollama server"]
   async fn ollama_chat_do_generate() -> anyhow::Result<()> {
     let configuration: config::Ollama = from_value(json!({
         "model": "llama3",

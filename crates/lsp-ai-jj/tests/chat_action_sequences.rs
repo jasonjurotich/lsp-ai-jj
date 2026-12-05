@@ -24,6 +24,7 @@ use std::process::{Command, Stdio};
 // (esc)
 // (run code action for chatting)
 #[test]
+#[ignore = "runs the server against a local Ollama server"]
 fn test_chat_sequence() -> Result<()> {
   let mut child = Command::new("cargo")
     .arg("run")
@@ -137,6 +138,7 @@ fn test_chat_sequence() -> Result<()> {
 // l (moves cursor to position after ":")
 // (run code action for Completion)
 #[test]
+#[ignore = "runs the server against a local Ollama server"]
 fn test_completion_action_sequence() -> Result<()> {
   let mut child = Command::new("cargo")
     .arg("run")
@@ -204,6 +206,7 @@ fn test_completion_action_sequence() -> Result<()> {
 // % (selects all text)
 // (run code action for Refactoring)
 #[test]
+#[ignore = "runs the server against a local Ollama server"]
 fn test_refactor_action_sequence() -> Result<()> {
   let mut child = Command::new("cargo")
     .arg("run")

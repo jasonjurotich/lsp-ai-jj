@@ -92,6 +92,7 @@ mod test {
   use super::*;
 
   #[tokio::test]
+  #[ignore = "needs a local Ollama server"]
   async fn ollama_embeding() -> anyhow::Result<()> {
     let configuration: config::OllamaEmbeddingModel =
       serde_json::from_value(json!({

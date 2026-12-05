@@ -6,6 +6,7 @@ use serde_json::json;
 use std::{sync::mpsc, thread};
 
 #[tokio::test]
+#[ignore = "needs a local Ollama server"]
 async fn test_do_completion() -> anyhow::Result<()> {
   let (memory_tx, memory_rx) = mpsc::channel();
   let memory_backend: Box<dyn MemoryBackend + Send + Sync> =
@@ -61,6 +62,7 @@ async fn test_do_completion() -> anyhow::Result<()> {
 }
 
 #[tokio::test]
+#[ignore = "needs a local Ollama server"]
 async fn test_do_generate() -> anyhow::Result<()> {
   let (memory_tx, memory_rx) = mpsc::channel();
   let memory_backend: Box<dyn MemoryBackend + Send + Sync> =

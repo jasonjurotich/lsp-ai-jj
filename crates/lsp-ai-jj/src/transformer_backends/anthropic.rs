@@ -185,6 +185,7 @@ mod test {
   use serde_json::{from_value, json};
 
   #[tokio::test]
+  #[ignore = "live API: needs ANTHROPIC_API_KEY"]
   async fn anthropic_chat_do_generate() -> anyhow::Result<()> {
     let configuration: config::Anthropic = from_value(json!({
         "chat_endpoint": "https://api.anthropic.com/v1/messages",
