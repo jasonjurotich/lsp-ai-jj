@@ -43,9 +43,13 @@ struct ChunkResult {
 fn define_model_sql(config: &SurrealDbConfig) -> Result<String> {
   let name = &config.embedding_model_name;
   let name_ok = !name.is_empty()
-    && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == ':');
+    && name
+      .chars()
+      .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == ':');
   let loc = &config.model_onnx_location;
-  let loc_ok = loc.chars().all(|c| c != '\'' && c != '\\' && !c.is_control());
+  let loc_ok = loc
+    .chars()
+    .all(|c| c != '\'' && c != '\\' && !c.is_control());
   if !name_ok || !loc_ok {
     bail!(
       "embedding_model_name must be [A-Za-z0-9_:]+ and model_onnx_location \
@@ -70,7 +74,10 @@ impl SurrealDbStore {
     config: SurrealDbConfig,
     _main_config: Config,
   ) -> Result<Self> {
-    info!("Attempting to connect to SurrealDB at endpoint: {}", config.endpoint);
+    info!(
+      "Attempting to connect to SurrealDB at endpoint: {}",
+      config.endpoint
+    );
     let db: Surreal<Any> = connect(&config.endpoint)
       .await
       .context("Failed to init SurrealDB engine")?;
@@ -204,7 +211,10 @@ impl MemoryBackend for SurrealDbStore {
         .lock()
         .map_err(|e| anyhow!("Mutex poisoned in changed_text_document: {e}"))?;
       let Some(rope) = docs.get_mut(&uri) else {
-        error!("Received change for untracked document: {:?}. Skipping.", uri);
+        error!(
+          "Received change for untracked document: {:?}. Skipping.",
+          uri
+        );
         return Ok(());
       };
       if !index::apply_changes(rope, changes, &uri) {
@@ -226,7 +236,10 @@ impl MemoryBackend for SurrealDbStore {
     let db = self.db.clone();
     let table = self.config.table_name.clone();
     let files: Vec<FileRename> = params.files;
-    info!("[SurrealDbStore] Spawning rename task for {} files.", files.len());
+    info!(
+      "[SurrealDbStore] Spawning rename task for {} files.",
+      files.len()
+    );
     TOKIO_RUNTIME.spawn(async move {
       for rename in files {
         let res = db

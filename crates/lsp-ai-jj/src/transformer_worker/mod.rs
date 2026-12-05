@@ -1,17 +1,17 @@
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result, anyhow};
 use lsp_server::{Connection, Message, RequestId, Response};
 use lsp_types::{
   CodeAction, CodeActionParams, CompletionItem, CompletionItemKind,
   CompletionList, CompletionParams, CompletionResponse, Position, Range,
   TextDocumentIdentifier, TextDocumentPositionParams, TextEdit, WorkspaceEdit,
 };
-use std::sync::LazyLock;
 use parking_lot::Mutex;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
+use std::sync::LazyLock;
 use std::{
   collections::HashMap,
-  sync::{mpsc::RecvTimeoutError, Arc},
+  sync::{Arc, mpsc::RecvTimeoutError},
   time::{Duration, SystemTime},
 };
 use tokio::sync::oneshot;
@@ -26,7 +26,7 @@ use crate::custom_requests::generation_stream::GenerationStreamParams;
 use crate::memory_backends::Prompt;
 use crate::memory_worker::{self, FileRequest, FilterRequest, PromptRequest};
 use crate::transformer_backends::TransformerBackend;
-use crate::utils::{ToResponseError, TOKIO_RUNTIME};
+use crate::utils::{TOKIO_RUNTIME, ToResponseError};
 
 static RE: LazyLock<Mutex<HashMap<String, Regex>>> =
   LazyLock::new(|| Mutex::new(HashMap::new()));
@@ -286,7 +286,10 @@ async fn dispatch_request(
     }
   };
 
-  info!("dispatch_request: Attempting to send final response (id: {:?}) back to main thread.", response.id);
+  info!(
+    "dispatch_request: Attempting to send final response (id: {:?}) back to main thread.",
+    response.id
+  );
   if let Err(e) = connection.sender.send(Message::Response(response)) {
     error!("sending response: {e:?}");
   }
@@ -320,13 +323,19 @@ async fn generate_response(
         .await
     }
     WorkerRequest::Generation(request) => {
-      info!("generate_response: Handling Generation request (id: {:?}) for model '{}'", request.id, request.params.model);
+      info!(
+        "generate_response: Handling Generation request (id: {:?}) for model '{}'",
+        request.id, request.params.model
+      );
       let transformer_backend = transformer_backends
         .get(&request.params.model)
         .with_context(|| {
           format!("can't find model: {}", &request.params.model)
         })?;
-      info!("generate_response: Found backend for model '{}'. Calling helper do_generate.", request.params.model);
+      info!(
+        "generate_response: Found backend for model '{}'. Calling helper do_generate.",
+        request.params.model
+      );
       do_generate(transformer_backend, memory_backend_tx, &request, &config)
         .await
         .with_context(|| {

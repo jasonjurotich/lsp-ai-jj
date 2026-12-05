@@ -1,18 +1,18 @@
 use anyhow::Context;
-use rustc_hash::FxBuildHasher;
 use lsp_types::{
   DidChangeTextDocumentParams, DidOpenTextDocumentParams, Range,
   RenameFilesParams, TextDocumentIdentifier, TextDocumentPositionParams,
 };
 use ordered_float::OrderedFloat;
 use parking_lot::{Mutex, RwLock};
+use rustc_hash::FxBuildHasher;
 use serde_json::Value;
 use std::{
   collections::BTreeMap,
   io::Read,
   sync::{
-    mpsc::{self, Sender},
     Arc,
+    mpsc::{self, Sender},
   },
   time::Duration,
 };
@@ -31,12 +31,12 @@ use crate::{
   embedding_models::{EmbeddingModel, EmbeddingPurpose},
   memory_backends::MemoryRunParams,
   splitters::{ByteRange, Chunk, Splitter},
-  utils::{format_file_chunk, tokens_to_estimated_characters, TOKIO_RUNTIME},
+  utils::{TOKIO_RUNTIME, format_file_chunk, tokens_to_estimated_characters},
 };
 
 use super::{
-  file_store::{AdditionalFileStoreParams, FileStore},
   ContextAndCodePrompt, FIMPrompt, MemoryBackend, Prompt, PromptType,
+  file_store::{AdditionalFileStoreParams, FileStore},
 };
 
 type IndexMap<K, V> = indexmap::IndexMap<K, V, FxBuildHasher>;
@@ -134,7 +134,6 @@ struct VectorStoreInner {
   store: IndexMap<String, Vec<StoredChunk>>,
   data_type: VectorDataType,
 }
-
 
 pub(crate) struct VectorStore {
   file_store: Arc<FileStore>,

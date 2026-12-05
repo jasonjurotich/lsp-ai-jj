@@ -36,7 +36,9 @@ impl VectorStoreInner {
               chunk.range,
             )),
             _ => {
-              anyhow::bail!("malformed StoredChunkUpsert - upsert must have index or vec and text")
+              anyhow::bail!(
+                "malformed StoredChunkUpsert - upsert must have index or vec and text"
+              )
             }
           }
         }

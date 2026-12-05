@@ -118,7 +118,11 @@ fn tree_sitter_chunks(
   Ok(chunks.into_iter().map(|c| c.text.to_string()).collect())
 }
 
-fn chunk_document(config: &SurrealDbConfig, uri: &Uri, text: &str) -> Vec<String> {
+fn chunk_document(
+  config: &SurrealDbConfig,
+  uri: &Uri,
+  text: &str,
+) -> Vec<String> {
   match &config.splitter {
     ValidSplitter::TextSplitter(c) => {
       info!(

@@ -373,41 +373,41 @@ pub(crate) struct Action {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Logging {
-    /// The logging level for the LSP.
-    #[serde(default = "default_lsp_log")]
-    pub lsp_log: String,
-    /// Whether to use a separate log file.
-    #[serde(default)]
-    pub use_seperate_log_file: bool,
+  /// The logging level for the LSP.
+  #[serde(default = "default_lsp_log")]
+  pub lsp_log: String,
+  /// Whether to use a separate log file.
+  #[serde(default)]
+  pub use_seperate_log_file: bool,
 }
 
 fn default_lsp_log() -> String {
-    "lsp_ai_jj=debug".to_string()
+  "lsp_ai_jj=debug".to_string()
 }
 
 impl Default for Logging {
-    fn default() -> Self {
-        Self {
-            lsp_log: default_lsp_log(),
-            use_seperate_log_file: false,
-        }
+  fn default() -> Self {
+    Self {
+      lsp_log: default_lsp_log(),
+      use_seperate_log_file: false,
     }
+  }
 }
 
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(crate) struct ValidConfig {
-    #[serde(default)]
-    pub(crate) logging: Logging,
-    pub(crate) memory: ValidMemoryBackend,
-    pub(crate) models: HashMap<String, ValidModel>,
-    pub(crate) completion: Option<Completion>,
-    #[serde(default)]
-    pub(crate) actions: Vec<Action>,
-    #[serde(default)]
-    #[serde(alias = "chat")]
-    // Legacy from when it was called chat, remove soon
-    pub(crate) chats: Vec<Chat>,
+  #[serde(default)]
+  pub(crate) logging: Logging,
+  pub(crate) memory: ValidMemoryBackend,
+  pub(crate) models: HashMap<String, ValidModel>,
+  pub(crate) completion: Option<Completion>,
+  #[serde(default)]
+  pub(crate) actions: Vec<Action>,
+  #[serde(default)]
+  #[serde(alias = "chat")]
+  // Legacy from when it was called chat, remove soon
+  pub(crate) chats: Vec<Chat>,
 }
 
 #[derive(Clone, Debug, Deserialize, Default)]
@@ -430,9 +430,11 @@ impl Config {
       .context("Server configuration must be a JSON object")?
       .remove("initializationOptions");
     let valid_args = match configuration_args {
-            Some(configuration_args) => serde_json::from_value(configuration_args)?,
-            None => anyhow::bail!("lsp-ai does not currently provide a default configuration. Please pass a configuration. See https://github.com/SilasMarvin/lsp-ai for configuration options and examples"),
-        };
+      Some(configuration_args) => serde_json::from_value(configuration_args)?,
+      None => anyhow::bail!(
+        "lsp-ai does not currently provide a default configuration. Please pass a configuration. See https://github.com/SilasMarvin/lsp-ai for configuration options and examples"
+      ),
+    };
     let client_params: ValidClientParams = serde_json::from_value(args)?;
     Ok(Self {
       config: valid_args,

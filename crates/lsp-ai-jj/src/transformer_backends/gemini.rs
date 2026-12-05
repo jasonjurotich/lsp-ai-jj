@@ -1,6 +1,6 @@
 use anyhow::Context;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use tracing::{info, instrument};
 
 use super::TransformerBackend;
@@ -98,8 +98,8 @@ impl Gemini {
       Ok(token.to_string())
     } else {
       anyhow::bail!(
-                "set `auth_token_env_var_name` or `auth_token` to use an Gemini compatible API"
-            )
+        "set `auth_token_env_var_name` or `auth_token` to use an Gemini compatible API"
+      )
     }
   }
 

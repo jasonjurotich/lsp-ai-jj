@@ -232,4 +232,3 @@ pub(super) async fn do_code_action_request(
     error: None,
   })
 }
-

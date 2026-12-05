@@ -5,18 +5,18 @@ use lsp_server::{
   Connection, ExtractError, Message, Notification, Request, RequestId,
 };
 use lsp_types::{
-  request::{
-    CodeActionRequest, CodeActionResolveRequest, Completion, Shutdown,
-  },
   CodeActionOptions, CompletionOptions, DidChangeTextDocumentParams,
   DidOpenTextDocumentParams, RenameFilesParams, ServerCapabilities,
   TextDocumentSyncKind,
+  request::{
+    CodeActionRequest, CodeActionResolveRequest, Completion, Shutdown,
+  },
 };
 use std::{
   collections::HashMap,
   fs,
   path::PathBuf,
-  sync::{mpsc, Arc},
+  sync::{Arc, mpsc},
   thread,
 };
 
@@ -25,7 +25,7 @@ use tracing_appender::rolling;
 use tracing_appender::{self, non_blocking, non_blocking::WorkerGuard};
 use tracing_error::ErrorLayer;
 use tracing_subscriber::{
-  layer::SubscriberExt, util::SubscriberInitExt, EnvFilter,
+  EnvFilter, layer::SubscriberExt, util::SubscriberInitExt,
 };
 
 mod config;
@@ -244,7 +244,10 @@ fn main_loop(connection: Connection, args: serde_json::Value) -> Result<()> {
         } else if request_is::<Generation>(&req) {
           match cast::<Generation>(req) {
             Ok((id, params)) => {
-              info!("Received Generation request (id: {:?}). Parsed GenerationParams:",id);
+              info!(
+                "Received Generation request (id: {:?}). Parsed GenerationParams:",
+                id
+              );
               info!("{:?}", params);
 
               info!(
@@ -256,7 +259,9 @@ fn main_loop(connection: Connection, args: serde_json::Value) -> Result<()> {
                   ))
               );
 
-              info!("main_loop: Sending WorkerRequest::Generation to transformer_worker.");
+              info!(
+                "main_loop: Sending WorkerRequest::Generation to transformer_worker."
+              );
               let generation_request = GenerationRequest::new(id, params);
               transformer_tx
                 .send(WorkerRequest::Generation(generation_request))?;
@@ -302,7 +307,9 @@ fn main_loop(connection: Connection, args: serde_json::Value) -> Result<()> {
             Err(err) => error!("{err:?}"),
           }
         } else {
-          error!("Unsupported command - see the wiki for a list of supported commands: {req:?}")
+          error!(
+            "Unsupported command - see the wiki for a list of supported commands: {req:?}"
+          )
         }
       }
       Message::Notification(not) => {

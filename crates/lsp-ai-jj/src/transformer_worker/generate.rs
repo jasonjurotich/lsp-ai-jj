@@ -124,7 +124,9 @@ pub(super) async fn do_generate(
       {
         &ctx_code_prompt.code
       } else {
-        warn!("Prompt.code does not seem to contain history tags. Proceeding with empty history.");
+        warn!(
+          "Prompt.code does not seem to contain history tags. Proceeding with empty history."
+        );
         "" // Treat as empty history if no tags found
       }
     }
@@ -278,7 +280,9 @@ pub(super) async fn do_generate(
   })
 }
 
-pub(super) fn parse_history_text_to_chat_messages(history_text: &str) -> Vec<ChatMessage> {
+pub(super) fn parse_history_text_to_chat_messages(
+  history_text: &str,
+) -> Vec<ChatMessage> {
   static RE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"(<\|user\|>|<\|assistant\|>)").unwrap());
 
@@ -333,4 +337,3 @@ pub(super) fn parse_history_text_to_chat_messages(history_text: &str) -> Vec<Cha
 
   messages
 }
-

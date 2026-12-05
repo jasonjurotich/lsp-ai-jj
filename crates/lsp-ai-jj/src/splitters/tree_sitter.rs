@@ -4,7 +4,7 @@ use tree_sitter::Tree;
 
 use crate::{config, memory_backends::file_store::File, utils::parse_tree};
 
-use super::{text_splitter::TextSplitter, ByteRange, Chunk, Splitter};
+use super::{ByteRange, Chunk, Splitter, text_splitter::TextSplitter};
 
 pub(crate) struct TreeSitter {
   pub chunk_size: usize,
@@ -53,8 +53,8 @@ impl Splitter for TreeSitter {
         Ok(chunks) => chunks,
         Err(e) => {
           warn!(
-                        "Failed to parse tree for file with error: {e:?}. Falling back to default splitter.",
-                    );
+            "Failed to parse tree for file with error: {e:?}. Falling back to default splitter.",
+          );
           self.text_splitter.split(file)
         }
       }
@@ -69,15 +69,15 @@ impl Splitter for TreeSitter {
         Ok(chunks) => chunks,
         Err(e) => {
           warn!(
-                            "Failed to parse tree for file: {uri} with error: {e:?}. Falling back to default splitter.",
-                        );
+            "Failed to parse tree for file: {uri} with error: {e:?}. Falling back to default splitter.",
+          );
           self.text_splitter.split_file_contents(uri, contents)
         }
       },
       Err(e) => {
         warn!(
-                    "Failed to parse tree for file {uri} with error: {e:?}. Falling back to default splitter.",
-                );
+          "Failed to parse tree for file {uri} with error: {e:?}. Falling back to default splitter.",
+        );
         self.text_splitter.split_file_contents(uri, contents)
       }
     }

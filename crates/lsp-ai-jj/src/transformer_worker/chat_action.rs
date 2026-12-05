@@ -130,7 +130,9 @@ pub(super) async fn do_chat_code_action_resolve(
       .insert("lsp_ai_query".to_string(), Value::String(user_query_text));
     info!("[CHAT_RESOLVE] Injected query into params_map.");
   } else {
-    warn!("[CHAT_RESOLVE] Could not extract last user message as query for context search.");
+    warn!(
+      "[CHAT_RESOLVE] Could not extract last user message as query for context search."
+    );
   }
   // --- >>> END Query Extraction & Injection <<< ---
 
@@ -237,9 +239,10 @@ pub(super) async fn do_chat_code_action_resolve(
   info!("Calling backend.do_completion (model '{}').", action.model);
 
   info!(
-        "[CHAT_RESOLVE] FINAL params Value being sent to backend.do_completion:\n{}",
-        serde_json::to_string_pretty(&final_params_value).unwrap_or_else(|e| format!("Error logging final params: {}", e))
-    );
+    "[CHAT_RESOLVE] FINAL params Value being sent to backend.do_completion:\n{}",
+    serde_json::to_string_pretty(&final_params_value)
+      .unwrap_or_else(|e| format!("Error logging final params: {}", e))
+  );
 
   let backend_response = transformer_backend
     .do_completion(&prompt, final_params_value) // Use final Value
@@ -284,4 +287,3 @@ pub(super) async fn do_chat_code_action_resolve(
     data: None, // Resolved actions usually don't need original data
   })
 }
-
