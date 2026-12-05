@@ -29,8 +29,6 @@ tree-sitter-python = { version = "0.23.6", optional = true }
 tree-sitter-rust = { version = "0.24", optional = true }
 # tree-sitter-zig = { git = "https://github.com/maxxnino/tree-sitter-zig", optional = true }
 
-[build-dependencies]
-cc = "1"
 
 [features]
 default = []
