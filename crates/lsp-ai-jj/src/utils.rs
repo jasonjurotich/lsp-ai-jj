@@ -117,7 +117,7 @@ pub(crate) fn merge_json(a: &mut Value, b: &Value) {
 /// that code paths which never run `main` (unit tests) have it too.
 pub(crate) fn http_client() -> reqwest::Client {
   static CLIENT: LazyLock<reqwest::Client> = LazyLock::new(|| {
-    let _ = oxitls_rustcrypto_provider::provider().install_default();
+    let _ = rustls_pq_rustcrypto::provider().install_default();
     reqwest::Client::new()
   });
   CLIENT.clone()

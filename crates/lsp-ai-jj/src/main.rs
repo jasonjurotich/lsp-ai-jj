@@ -95,7 +95,7 @@ fn load_config(
 
 fn main() -> Result<()> {
   // Post-quantum TLS for every HTTPS call (X25519MLKEM768 first, pure Rust).
-  let _ = oxitls_rustcrypto_provider::provider().install_default();
+  let _ = rustls_pq_rustcrypto::provider().install_default();
   // NOTE this has nothing to do with lsp, it is only the args for the cargo command
   // args = ["--use-seperate-log-file"]
 
